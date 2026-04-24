@@ -1,0 +1,19 @@
+{
+  "name": "Revered Virtues OS",
+  "short_name": "RV OS",
+  "description": "Brand OS for Revered Virtues Corporation — Raphael Chahinian",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='%230c0a08'/><text x='96' y='118' text-anchor='middle' font-family='Georgia,serif' font-size='76' font-weight='bold' fill='%23c9a84c'>RV</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

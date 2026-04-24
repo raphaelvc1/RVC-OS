@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Revered Virtues OS</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="RV OS">
+<meta name="mobile-web-app-capable" content="yes">
+<link id="apple-touch-icon-link" rel="apple-touch-icon">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ══ TOKENS ═══════════════════════════════════════════════ */
+:root {
+  --bg:   #000000;
+  --bg-s: #080808;
+  --bg-e: #111111;
+  --b1:   #1c1c1c;
+  --b2:   #2a2a2a;
+  --bf:   rgba(255,255,255,.18);
+  --acc:  #ffffff;
+  --acd:  rgba(255,255,255,.07);
+  --ach:  #dddddd;
+  --t1:   #ffffff;
+  --t2:   #c0c0c0;
+  --t3:   #888888;
+  --t4:   #555555;
+  --t5:   #333333;
+  --red:  #d95f5f;
+  --rd:   rgba(217,95,95,.10);
+  --grn:  #5fad5f;
+  --gnd:  rgba(95,173,95,.10);
+  --blu:  #5f8fad;
+  --bld:  rgba(95,143,173,.10);
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --r1:4px; --r2:8px; --r3:12px; --r4:20px;
+}
+
+/* ══ RESET ════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:#000;color:var(--t1);
+     display:flex;align-items:center;justify-content:center;min-height:100%}
+
+/* ══ SHELL ════════════════════════════════════════════════ */
+.app{width:100%;max-width:720px;height:100vh;max-height:880px;
+     background:var(--bg);border:1px solid var(--b2);border-radius:var(--r3);
+     display:flex;flex-direction:column;overflow:hidden;
+     box-shadow:0 40px 100px rgba(0,0,0,.9)}
+
+/* ══ HEADER ═══════════════════════════════════════════════ */
+.hdr{padding:14px 22px 12px;border-bottom:1px solid var(--b2);
+     background:var(--bg-s);display:flex;align-items:center;
+     justify-content:space-between;flex-shrink:0}
+.hdr-logo{font-family:var(--serif);font-size:18px;font-weight:600;
+          color:var(--t1);letter-spacing:.04em}
+.hdr-sub{font-size:9px;color:var(--t4);letter-spacing:.12em;
+         text-transform:uppercase;margin-top:3px}
+.hdr-badge{font-size:10px;padding:3px 10px;border-radius:var(--r4);
+           border:1px solid var(--b2);color:var(--t4);letter-spacing:.05em;
+           transition:all .3s;white-space:nowrap}
+.hdr-badge.on{border-color:rgba(255,255,255,.25);color:var(--t1);background:var(--acd)}
+
+/* ══ TABS ═════════════════════════════════════════════════ */
+.tabs{display:flex;border-bottom:1px solid var(--b2);background:var(--bg-s);
+      flex-shrink:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:9px 14px;font-size:10px;font-weight:500;color:var(--t4);
+     cursor:pointer;border:none;background:none;letter-spacing:.08em;
+     text-transform:uppercase;border-bottom:2px solid transparent;
+     transition:color .2s,border-color .2s;font-family:var(--sans);white-space:nowrap}
+.tab.active{color:var(--t1);border-bottom-color:var(--t1)}
+.tab:hover:not(.active){color:var(--t2)}
+
+/* ══ PANELS ═══════════════════════════════════════════════ */
+.panel{display:none;flex:1;min-height:0;padding:20px 22px;overflow-y:auto}
+.panel.on{display:block}
+.panel.flex{display:flex;flex-direction:column;overflow:hidden}
+
+/* ══ SHARED ═══════════════════════════════════════════════ */
+.sec-title{font-family:var(--serif);font-size:16px;color:var(--t1);
+           font-weight:500;margin-bottom:14px;letter-spacing:.02em}
+.row-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.btn{border:1px solid var(--b2);background:var(--acd);color:var(--t1);
+     border-radius:var(--r2);padding:7px 14px;font-size:11px;font-weight:500;
+     font-family:var(--sans);cursor:pointer;transition:all .2s;letter-spacing:.03em}
+.btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.btn.red{border-color:rgba(217,95,95,.35);color:var(--red);background:var(--rd)}
+.btn.red:hover{background:rgba(217,95,95,.18)}
+.btn.sm{padding:5px 10px;font-size:10px}
+.field{background:var(--bg-e);border:1px solid var(--b2);border-radius:var(--r2);
+       padding:8px 12px;color:var(--t1);font-size:12px;font-family:var(--sans);
+       outline:none;transition:border-color .2s;width:100%}
+.field:focus{border-color:var(--bf)}
+.field::placeholder{color:var(--t5)}
+select.field{cursor:pointer}
+.badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;
+       letter-spacing:.04em;font-weight:500}
+.badge.gray{background:var(--b1);color:var(--t4)}
+.badge.wht{background:var(--acd);color:var(--t1);border:1px solid rgba(255,255,255,.15)}
+.badge.grn{background:var(--gnd);color:var(--grn);border:1px solid rgba(95,173,95,.3)}
+.badge.blu{background:var(--bld);color:var(--blu);border:1px solid rgba(95,143,173,.3)}
+.badge.red{background:var(--rd);color:var(--red);border:1px solid rgba(217,95,95,.3)}
+.fld-lbl{font-size:10px;color:var(--t4);text-transform:uppercase;
+         letter-spacing:.06em;margin-bottom:5px}
+.empty-state{text-align:center;color:var(--t5);font-size:13px;
+             padding:36px 0 28px;font-family:var(--serif);font-style:italic;line-height:1.8}
+.divider{border:none;border-top:1px solid var(--b1);margin:18px 0}
+
+/* ══ DASHBOARD ════════════════════════════════════════════ */
+.dash-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.dash-topbar-left{font-family:var(--serif);font-size:14px;color:var(--t3);letter-spacing:.04em}
+.dash-refresh-wrap{display:flex;align-items:center;gap:8px}
+.dash-refresh-btn{font-size:10px;padding:4px 12px;border:1px solid var(--b2);
+                  border-radius:var(--r4);background:none;color:var(--t4);
+                  cursor:pointer;font-family:var(--sans);letter-spacing:.05em;
+                  transition:all .2s;display:flex;align-items:center;gap:5px}
+.dash-refresh-btn:hover{border-color:rgba(255,255,255,.3);color:var(--t1)}
+.dash-refresh-btn.spinning .refresh-icon{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dash-fetch-status{font-size:10px;color:var(--t5)}
+.dash-combined{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.dash-combo{background:var(--bg-e);border:1px solid var(--b2);border-radius:var(--r2);
+            padding:18px 16px;text-align:center}
+.dash-combo-val{font-family:var(--serif);font-size:32px;color:var(--t1);
+                font-weight:600;line-height:1;letter-spacing:-.01em}
+.dash-combo-lbl{font-size:10px;color:var(--t4);text-transform:uppercase;
+                letter-spacing:.1em;margin-top:6px}
+.dash-combo-sub{font-size:10px;color:var(--t5);margin-top:3px;min-height:14px}
+.dash-section{margin-bottom:18px}
+.dash-acc-lbl{font-size:10px;color:var(--t4);letter-spacing:.1em;text-transform:uppercase;
+              margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.dash-acc-lbl::after{content:'';flex:1;height:1px;background:var(--b1)}
+.dash-plat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dash-card{background:var(--bg-e);border:1px solid var(--b2);border-radius:var(--r2);
+           padding:12px 10px;transition:border-color .2s}
+.dash-card.has-data{border-color:var(--b2)}
+.dash-card-plat{font-size:9px;color:var(--t4);text-transform:uppercase;
+                letter-spacing:.1em;margin-bottom:10px}
+.dash-metric{margin-bottom:8px}
+.dash-metric:last-child{margin-bottom:0}
+.dash-metric-lbl{font-size:9px;color:var(--t5);text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+.dash-metric-val{font-family:var(--serif);font-size:20px;color:var(--t1);line-height:1}
+.dash-metric-val.dim{color:var(--t5);font-size:16px}
+.dash-delta{font-size:10px;margin-top:2px;font-weight:500}
+.dash-delta.pos{color:var(--grn)}
+.dash-delta.neg{color:var(--red)}
+.dash-delta.flat{color:var(--t5)}
+.dash-updated{font-size:10px;color:var(--t5);text-align:center;
+              margin-top:6px;font-style:italic;font-family:var(--serif)}
+.dash-onboard{background:var(--bg-e);border:1px solid var(--b2);border-radius:var(--r2);
+              padding:22px;text-align:center;margin-top:4px}
+.dash-onboard p{font-size:13px;color:var(--t3);line-height:1.8;margin-bottom:14px}
+.dash-onboard strong{color:var(--t1)}
+.dash-fetch-error{font-size:11px;color:var(--red);margin-top:6px;text-align:center;
+                  line-height:1.5;padding:8px 12px;background:var(--rd);
+                  border-radius:var(--r2);border:1px solid rgba(217,95,95,.2)}
+.platform-connected{display:flex;align-items:center;gap:4px;font-size:9px;
+                    color:var(--grn);margin-top:4px}
+
+/* ══ ROADMAP ══════════════════════════════════════════════ */
+.stage{display:flex;gap:14px;margin-bottom:22px}
+.stage-rail{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:36px}
+.stage-orb{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--b2);
+           display:flex;align-items:center;justify-content:center;
+           font-family:var(--serif);font-size:14px;color:var(--t4);
+           background:var(--bg);flex-shrink:0;cursor:pointer;transition:all .25s;user-select:none}
+.stage-orb:hover{border-color:var(--t1);color:var(--t1)}
+.stage-orb.is-active{border-color:var(--t1);color:var(--t1);box-shadow:0 0 0 3px var(--acd)}
+.stage-orb.is-complete{background:var(--t1);border-color:var(--t1);color:var(--bg)}
+.stage-conn{width:1px;flex:1;min-height:14px;background:var(--b2);margin:5px 0 0}
+.stage-conn.done{background:linear-gradient(to bottom,rgba(255,255,255,.3),var(--b2))}
+.stage-body{flex:1;padding-bottom:4px}
+.stage-lbl{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;opacity:.6}
+.is-active-stage .stage-lbl{opacity:1;color:var(--t1)}
+.stage-title{font-family:var(--serif);font-size:18px;color:var(--t1);margin-bottom:7px;font-weight:600}
+.stage-desc{font-size:13px;color:var(--t3);line-height:1.7;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:11px;padding:3px 10px;border-radius:var(--r4);border:1px solid var(--b2);color:var(--t4)}
+.stage-hint{font-size:10px;color:var(--t5);margin-top:6px;min-height:14px;letter-spacing:.04em}
+.is-active-stage .stage-hint{color:var(--t4)}
+.is-complete-stage .stage-hint{color:var(--t3)}
+.rdmp-tip{font-size:11px;color:var(--t5);text-align:center;padding:4px 0 8px;
+          font-family:var(--serif);font-style:italic}
+
+/* ══ STEPS ════════════════════════════════════════════════ */
+.filter-row{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.filter-btn{font-size:10px;padding:3px 10px;border-radius:var(--r4);border:1px solid var(--b2);
+            color:var(--t4);background:none;cursor:pointer;font-family:var(--sans);
+            letter-spacing:.05em;transition:all .15s}
+.filter-btn.on{border-color:rgba(255,255,255,.3);color:var(--t1);background:var(--acd)}
+.step-item{display:flex;align-items:flex-start;gap:10px;padding:11px 0;
+           border-bottom:1px solid var(--b1);cursor:pointer}
+.step-item:hover .step-del{opacity:1}
+.step-chk{width:18px;height:18px;border-radius:var(--r1);border:1.5px solid var(--b2);
+          flex-shrink:0;margin-top:2px;display:flex;align-items:center;
+          justify-content:center;transition:all .2s}
+.step-chk.done{background:var(--t1);border-color:var(--t1)}
+.step-chk.done::after{content:'✓';font-size:10px;color:var(--bg);font-weight:700}
+.step-txt{font-size:13px;color:var(--t2);line-height:1.5;flex:1;word-break:break-word}
+.step-txt.done{text-decoration:line-through;color:var(--t5)}
+.step-tag{font-size:10px;padding:2px 8px;border-radius:10px;background:var(--b1);
+          color:var(--t4);flex-shrink:0;margin-top:3px}
+.step-del{width:20px;height:20px;border:none;background:none;color:var(--t5);
+          cursor:pointer;font-size:16px;opacity:0;transition:opacity .15s,color .15s;
+          flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.step-del:hover{color:var(--red)}
+.add-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+
+/* ══ CALENDAR ═════════════════════════════════════════════ */
+.cal-nav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cal-nav-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--b2);
+             background:none;color:var(--t3);cursor:pointer;font-size:14px;
+             display:flex;align-items:center;justify-content:center;transition:all .2s}
+.cal-nav-btn:hover{border-color:rgba(255,255,255,.3);color:var(--t1)}
+.cal-week-lbl{font-size:12px;color:var(--t3);flex:1}
+.cal-today-btn{font-size:10px;color:var(--t4);background:none;border:1px solid var(--b2);
+               border-radius:var(--r4);padding:3px 10px;cursor:pointer;font-family:var(--sans);transition:all .15s}
+.cal-today-btn:hover{border-color:rgba(255,255,255,.3);color:var(--t1)}
+.cal-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(86px,1fr));gap:6px;min-width:602px}
+.cal-day{background:var(--bg-e);border:1px solid var(--b2);border-radius:var(--r2);
+         padding:8px;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.cal-day.today{border-color:rgba(255,255,255,.3)}
+.cal-day-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.cal-dow{font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:.07em}
+.cal-date{font-family:var(--serif);font-size:15px;color:var(--t3);line-height:1}
+.cal-day.today .cal-date{color:var(--t1)}
+.cal-add{width:16px;height:16px;border-radius:50%;border:1px solid var(--b2);background:none;
+         color:var(--t5);cursor:pointer;font-size:12px;display:flex;align-items:center;
+         justify-content:center;transition:all .15s;line-height:1}
+.cal-add:hover{border-color:rgba(255,255,255,.3);color:var(--t1)}
+.cal-posts{display:flex;flex-direction:column;gap:3px;flex:1}
+.cal-post{border-radius:var(--r1);padding:3px 5px;font-size:10px;line-height:1.3;
+          cursor:pointer;position:relative;border-left:2px solid transparent}
+.cal-post.planned{background:var(--b1);border-left-color:var(--t5);color:var(--t4)}
+.cal-post.drafted{background:var(--bld);border-left-color:var(--blu);color:var(--t2)}
+.cal-post.posted{background:var(--gnd);border-left-color:var(--grn);color:var(--t2)}
+.cal-post-plat{font-size:9px;opacity:.7;margin-bottom:1px}
+.cal-post:hover .cal-post-del{opacity:1}
+.cal-post-del{position:absolute;top:2px;right:3px;font-size:11px;color:var(--t5);
+              opacity:0;transition:opacity .15s;cursor:pointer}
+.cal-post-del:hover{color:var(--red)}
+.cal-legend{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+.cal-leg{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--t4)}
+.cal-leg-dot{width:8px;height:8px;border-radius:2px}
+
+/* ══ METRICS ══════════════════════════════════════════════ */
+.met-form{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 80px auto;
+          gap:8px;align-items:end;margin-bottom:16px}
+.met-form .field{height:34px;padding:0 10px}
+.chart-wrap{background:var(--bg-e);border:1px solid var(--b2);border-radius:var(--r2);
+            padding:14px;margin-bottom:14px}
+.chart-empty{font-size:12px;color:var(--t5);text-align:center;padding:20px 0;
+             font-family:var(--serif);font-style:italic}
+.chart-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.chart-leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--t3)}
+.chart-leg-line{width:14px;height:2px;border-radius:1px}
+.met-table{width:100%;border-collapse:collapse;font-size:12px}
+.met-table th{text-align:left;color:var(--t4);font-size:10px;letter-spacing:.06em;
+              text-transform:uppercase;padding:0 8px 8px 0;border-bottom:1px solid var(--b2);font-weight:400}
+.met-table td{padding:8px 8px 8px 0;border-bottom:1px solid var(--b1);color:var(--t2);vertical-align:middle}
+.met-table td.del-cell{color:var(--t5);cursor:pointer;font-size:16px}
+.met-table td.del-cell:hover{color:var(--red)}
+.met-big{font-family:var(--serif);font-size:15px;color:var(--t1)}
+
+/* ══ CRM ══════════════════════════════════════════════════ */
+.crm-grid{display:flex;flex-direction:column;gap:8px}
+.crm-card{background:var(--bg-e);border:1px solid var(--b2);border-radius:var(--r2);
+          padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.crm-name{font-weight:500;font-size:13px;color:var(--t1)}
+.crm-handle{font-size:11px;color:var(--t4)}
+.crm-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.crm-notes{font-size:11px;color:var(--t4);margin-top:6px;grid-column:1/-1;
+           line-height:1.5;font-style:italic}
+.crm-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.crm-btn{font-size:10px;cursor:pointer;background:none;border:none;
+         font-family:var(--sans);color:var(--t5);transition:color .15s}
+.crm-btn:hover{color:var(--t3)}
+.plat-tag{font-size:10px;padding:2px 7px;border-radius:10px;background:var(--b1);color:var(--t4)}
+
+/* ══ PULSE ════════════════════════════════════════════════ */
+.pulse-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.pulse-item{background:var(--bg-e);border:1px solid var(--b2);border-radius:var(--r2);
+            padding:12px 14px;display:flex;align-items:flex-start;gap:12px}
+.pulse-vote-col{display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0;min-width:36px}
+.pulse-count{font-family:var(--serif);font-size:22px;color:var(--t1);line-height:1}
+.pulse-up{font-size:11px;background:none;border:1px solid var(--b2);border-radius:50%;
+          width:22px;height:22px;color:var(--t4);cursor:pointer;
+          display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:var(--sans)}
+.pulse-up:hover{border-color:rgba(255,255,255,.3);color:var(--t1)}
+.pulse-body{flex:1}
+.pulse-theme{font-size:13px;color:var(--t1);margin-bottom:4px;font-weight:500}
+.pulse-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pulse-notes{font-size:11px;color:var(--t4);margin-top:6px;line-height:1.5;font-style:italic}
+.pulse-del{background:none;border:none;color:var(--t5);cursor:pointer;
+           font-size:16px;flex-shrink:0;margin-top:1px;transition:color .15s}
+.pulse-del:hover{color:var(--red)}
+.pulse-add{background:var(--bg-e);border:1px solid var(--b2);border-radius:var(--r2);padding:14px}
+.pulse-add-title{font-size:12px;color:var(--t3);margin-bottom:10px;font-weight:500}
+.pulse-add-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+
+/* ══ CHAT ═════════════════════════════════════════════════ */
+.chat-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;
+           gap:14px;padding-right:2px;padding-bottom:4px}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.msg-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;
+        justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;letter-spacing:.03em}
+.msg.assistant .msg-av{background:var(--acd);border:1px solid rgba(255,255,255,.15);color:var(--t1)}
+.msg.user .msg-av{background:var(--b1);border:1px solid var(--b2);color:var(--t3)}
+.msg-bub{max-width:78%;padding:10px 14px;font-size:13px;line-height:1.7;border-radius:12px}
+.msg.assistant .msg-bub{background:var(--bg-e);border:1px solid var(--b2);color:var(--t2);border-bottom-left-radius:3px}
+.msg.user .msg-bub{background:#1a1a1a;color:var(--t1);border-bottom-right-radius:3px}
+.typing-dots{display:flex;gap:4px;align-items:center;padding:3px 0}
+.typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--t2);
+                  animation:bounce 1.2s infinite;opacity:.4}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+.chat-ftr{flex-shrink:0;border-top:1px solid var(--b1);padding-top:14px;margin-top:12px}
+.chat-row{display:flex;gap:8px;align-items:flex-end}
+.chat-input{flex:1;background:var(--bg-e);border:1px solid var(--b2);border-radius:var(--r2);
+            padding:10px 14px;color:var(--t1);font-size:13px;font-family:var(--sans);
+            outline:none;resize:none;min-height:42px;max-height:110px;
+            line-height:1.5;transition:border-color .2s}
+.chat-input:focus{border-color:var(--bf)}
+.chat-input::placeholder{color:var(--t5)}
+.send-btn{background:var(--t1);border:none;border-radius:var(--r2);padding:0 18px;
+          height:42px;color:var(--bg);font-size:13px;font-weight:600;cursor:pointer;
+          font-family:var(--sans);transition:background .2s;flex-shrink:0}
+.send-btn:hover:not(:disabled){background:var(--t2)}
+.send-btn:disabled{opacity:.3;cursor:not-allowed}
+.chat-meta{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.chat-hint{font-size:10px;color:var(--t5)}
+.ghost-btn{font-size:10px;color:var(--t5);background:none;border:none;cursor:pointer;
+           font-family:var(--sans);transition:color .2s}
+.ghost-btn:hover{color:var(--t3)}
+
+/* ══ SETTINGS ═════════════════════════════════════════════ */
+.stg-block{margin-bottom:26px}
+.stg-title{font-family:var(--serif);font-size:16px;color:var(--t1);font-weight:500;
+           margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--b1);
+           letter-spacing:.02em}
+.stg-lbl{font-size:11px;color:var(--t2);font-weight:500;margin-bottom:6px;letter-spacing:.04em}
+.stg-hint{font-size:11px;color:var(--t4);margin-top:6px;line-height:1.6}
+.stg-hint a{color:var(--t2);text-decoration:underline;text-underline-offset:2px}
+.stg-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.stg-ok{font-size:11px;color:var(--grn);margin-top:8px;height:16px;
+        transition:opacity .3s;opacity:0}
+.stg-ok.show{opacity:1}
+.stg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.model-card{border:1px solid var(--b2);border-radius:var(--r2);padding:10px 12px;
+            cursor:pointer;transition:all .2s;background:var(--bg-e)}
+.model-card:hover{border-color:rgba(255,255,255,.25)}
+.model-card.on{border-color:rgba(255,255,255,.4);background:var(--acd)}
+.model-name{font-size:12px;color:var(--t2);font-weight:500}
+.model-desc{font-size:10px;color:var(--t4);margin-top:3px;line-height:1.4}
+.model-card.on .model-name{color:var(--t1)}
+.setup-step{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start}
+.setup-num{width:22px;height:22px;border-radius:50%;border:1px solid var(--b2);
+           display:flex;align-items:center;justify-content:center;font-size:11px;
+           color:var(--t4);flex-shrink:0;margin-top:1px}
+.setup-txt{font-size:11px;color:var(--t3);line-height:1.6}
+.setup-txt strong{color:var(--t2)}
+.setup-txt code{background:var(--b1);padding:1px 5px;border-radius:3px;
+               font-size:10px;color:var(--t2);font-family:monospace}
+
+/* ══ MODAL ════════════════════════════════════════════════ */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;
+          align-items:center;justify-content:center;padding:20px;z-index:100;
+          opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg-s);border:1px solid var(--b2);border-radius:var(--r3);
+       width:100%;max-width:420px;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.9)}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-title{font-family:var(--serif);font-size:17px;color:var(--t1);font-weight:600}
+.modal-close{background:none;border:none;color:var(--t4);cursor:pointer;
+             font-size:20px;line-height:1;transition:color .15s}
+.modal-close:hover{color:var(--t1)}
+.modal-body{display:flex;flex-direction:column;gap:10px}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+
+/* ══ SCROLLBAR ════════════════════════════════════════════ */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--t5)}
+
+/* ══ SAFE AREA ════════════════════════════════════════════ */
+@supports(padding:max(0px)){
+  .hdr{padding-top:max(14px,env(safe-area-inset-top))}
+  .chat-ftr{padding-bottom:max(0px,env(safe-area-inset-bottom))}
+}
+
+/* ══ MOBILE ═══════════════════════════════════════════════ */
+@media(max-width:600px){
+  body{align-items:flex-start}
+  .app{border-radius:0;border:none;height:100dvh;max-height:none}
+  .panel{padding:14px 16px}
+  .hdr{padding:12px 16px 10px}
+  .hdr-badge{display:none}
+  .msg-bub{max-width:86%}
+  .step-del{opacity:1}
+  .met-form{grid-template-columns:1fr 1fr}
+  .met-form>:nth-child(3){grid-column:1/-1}
+  .model-grid{grid-template-columns:1fr 1fr}
+  .modal-row{grid-template-columns:1fr}
+  .pulse-add-grid{grid-template-columns:1fr}
+  .stg-grid{grid-template-columns:1fr}
+  .dash-plat-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:400px){
+  .tab{font-size:9px;padding:9px 10px}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hdr">
+    <div>
+      <div class="hdr-logo">Revered Virtues</div>
+      <div class="hdr-sub">Brand OS · Raphael Chahinian</div>
+    </div>
+    <div class="hdr-badge" id="stage-badge">–</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="roadmap">Roadmap</button>
+    <button class="tab" data-tab="steps">Next Steps</button>
+    <button class="tab" data-tab="calendar">Calendar</button>
+    <button class="tab" data-tab="metrics">Metrics</button>
+    <button class="tab" data-tab="crm">Collaborators</button>
+    <button class="tab" data-tab="pulse">Community</button>
+    <button class="tab" data-tab="chat">Advisor</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <section class="panel on" id="panel-dashboard">
+    <div class="dash-topbar">
+      <div class="dash-topbar-left" id="dash-conn-status"></div>
+      <div class="dash-refresh-wrap">
+        <span class="dash-fetch-status" id="dash-fetch-status"></span>
+        <button class="dash-refresh-btn" id="dash-refresh-btn">
+          <span class="refresh-icon" style="display:inline-block">↻</span> Refresh
+        </button>
+      </div>
+    </div>
+    <div class="dash-combined">
+      <div class="dash-combo">
+        <div class="dash-combo-val" id="dash-total-f">–</div>
+        <div class="dash-combo-lbl">Total Followers</div>
+        <div class="dash-combo-sub" id="dash-total-f-sub"></div>
+      </div>
+      <div class="dash-combo">
+        <div class="dash-combo-val" id="dash-total-v">–</div>
+        <div class="dash-combo-lbl">Total Views</div>
+        <div class="dash-combo-sub" id="dash-total-v-sub"></div>
+      </div>
+    </div>
+    <div id="dash-accounts"></div>
+    <div id="dash-fetch-error"></div>
+    <div class="dash-updated" id="dash-updated"></div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="panel" id="panel-roadmap">
+    <div id="roadmap-stages"></div>
+    <p class="rdmp-tip">Click a stage circle to mark it active or complete.</p>
+  </section>
+
+  <!-- STEPS -->
+  <section class="panel" id="panel-steps">
+    <div class="row-top">
+      <div class="sec-title" style="margin:0">Next Steps</div>
+      <div id="steps-count" style="font-size:11px;color:var(--t4)"></div>
+    </div>
+    <div class="filter-row" id="step-filters"></div>
+    <div id="steps-list"></div>
+    <div class="add-row">
+      <select class="field" id="step-tag" style="flex:0 0 auto;width:auto">
+        <option value="Stage I">Stage I</option><option value="Stage II">Stage II</option>
+        <option value="Stage III">Stage III</option><option value="Stage IV">Stage IV</option>
+        <option value="Custom">Custom</option>
+      </select>
+      <input class="field" id="new-step" placeholder="Add a next step…" autocomplete="off" style="flex:1;min-width:120px">
+      <button class="btn" id="add-step-btn">Add</button>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="panel" id="panel-calendar">
+    <div class="cal-nav">
+      <button class="cal-nav-btn" id="cal-prev">‹</button>
+      <span class="cal-week-lbl" id="cal-week-lbl"></span>
+      <button class="cal-today-btn" id="cal-today">Today</button>
+      <button class="cal-nav-btn" id="cal-next">›</button>
+    </div>
+    <div class="cal-scroll"><div class="cal-grid" id="cal-grid"></div></div>
+    <div class="cal-legend">
+      <div class="cal-leg"><div class="cal-leg-dot" style="background:var(--t5)"></div>Planned</div>
+      <div class="cal-leg"><div class="cal-leg-dot" style="background:var(--blu)"></div>Drafted</div>
+      <div class="cal-leg"><div class="cal-leg-dot" style="background:var(--grn)"></div>Posted</div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section class="panel" id="panel-metrics">
+    <div class="sec-title">Growth Log</div>
+    <div class="met-form">
+      <div><div class="fld-lbl">Account</div>
+        <select class="field" id="met-account">
+          <option value="@growwithraph">@growwithraph</option>
+          <option value="@reveredvirtues">@reveredvirtues</option>
+        </select></div>
+      <div><div class="fld-lbl">Platform</div>
+        <select class="field" id="met-plat">
+          <option>Instagram</option><option>TikTok</option><option>YouTube</option>
+        </select></div>
+      <div><div class="fld-lbl">Metric</div>
+        <select class="field" id="met-metric">
+          <option value="followers">Followers</option>
+          <option value="views">Views</option>
+        </select></div>
+      <div><div class="fld-lbl">Value</div>
+        <input class="field" id="met-value" type="number" placeholder="9500" min="0"></div>
+      <div><div class="fld-lbl">Date</div>
+        <input class="field" id="met-date" type="date"></div>
+      <button class="btn" id="met-add-btn" style="height:34px;margin-top:15px;align-self:end">Log</button>
+    </div>
+    <div class="chart-wrap">
+      <div id="metrics-chart"></div>
+      <div class="chart-legend" id="chart-legend"></div>
+    </div>
+    <table class="met-table">
+      <thead><tr>
+        <th>Account</th><th>Platform</th><th>Metric</th><th>Value</th><th>Date</th><th></th>
+      </tr></thead>
+      <tbody id="metrics-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- CRM -->
+  <section class="panel" id="panel-crm">
+    <div class="row-top">
+      <div class="sec-title" style="margin:0">Collaborators</div>
+      <button class="btn sm" id="crm-add-btn">+ Add</button>
+    </div>
+    <div class="crm-grid" id="crm-grid"></div>
+  </section>
+
+  <!-- PULSE -->
+  <section class="panel" id="panel-pulse">
+    <div class="sec-title">Community Pulse</div>
+    <div class="pulse-list" id="pulse-list"></div>
+    <div class="pulse-add">
+      <div class="pulse-add-title">Log a theme from the community</div>
+      <div class="pulse-add-grid">
+        <div><div class="fld-lbl">Theme / Request</div>
+          <input class="field" id="pulse-theme" placeholder="e.g. More content on confession"></div>
+        <div><div class="fld-lbl">Category</div>
+          <select class="field" id="pulse-cat">
+            <option value="request">Request</option><option value="question">Question</option>
+            <option value="pain-point">Pain Point</option><option value="praise">Praise</option>
+          </select></div>
+      </div>
+      <div style="margin-top:8px"><div class="fld-lbl">Notes (optional)</div>
+        <input class="field" id="pulse-notes" placeholder="Context, source, follow-up thoughts…"></div>
+      <button class="btn" id="pulse-add-btn" style="margin-top:10px">Add Theme</button>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section class="panel" id="panel-chat">
+    <div class="chat-msgs" id="chat-msgs"></div>
+    <div class="chat-ftr">
+      <div class="chat-row">
+        <textarea class="chat-input" id="chat-input" placeholder="Ask your Revered Virtues advisor…" rows="1"></textarea>
+        <button class="send-btn" id="send-btn">Send</button>
+      </div>
+      <div class="chat-meta">
+        <span class="chat-hint">↵ send · Shift+↵ new line</span>
+        <button class="ghost-btn" id="clear-chat-btn">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="panel" id="panel-settings">
+
+    <!-- YOUTUBE AUTO-FETCH -->
+    <div class="stg-block">
+      <div class="stg-title">YouTube Auto-Fetch</div>
+      <div class="stg-hint" style="margin-bottom:14px">Fetches subscriber count and total views automatically when you hit Refresh on the Dashboard. Free to set up — takes about 5 minutes.</div>
+      <div class="setup-step"><div class="setup-num">1</div><div class="setup-txt">Go to <strong><a href="https://console.cloud.google.com" target="_blank">console.cloud.google.com</a></strong> → Create a project → Enable the <strong>YouTube Data API v3</strong> → Create an <strong>API key</strong> under Credentials.</div></div>
+      <div class="setup-step"><div class="setup-num">2</div><div class="setup-txt">Find your channel ID: go to your YouTube channel, click <strong>Customise Channel</strong> → <strong>Basic info</strong>. Or check the URL — it's the string after <code>youtube.com/channel/</code>.</div></div>
+      <div class="setup-step"><div class="setup-num">3</div><div class="setup-txt">Paste both below and hit Save.</div></div>
+      <div class="stg-lbl" style="margin-top:4px">YouTube API Key</div>
+      <input class="field" type="password" id="yt-api-key" placeholder="AIzaSy…" autocomplete="off" spellcheck="false">
+      <div class="stg-grid" style="margin-top:10px">
+        <div>
+          <div class="stg-lbl">@growwithraph Channel ID</div>
+          <input class="field" id="yt-ch-raph" placeholder="UCxxxxxxxxxxxxxxxxxxxxxxxx">
+        </div>
+        <div>
+          <div class="stg-lbl">@reveredvirtues Channel ID</div>
+          <input class="field" id="yt-ch-rv" placeholder="UCxxxxxxxxxxxxxxxxxxxxxxxx">
+        </div>
+      </div>
+      <div class="stg-row">
+        <button class="btn" id="save-yt-btn">Save YouTube Settings</button>
+      </div>
+      <div class="stg-ok" id="yt-ok">✓ YouTube settings saved.</div>
+    </div>
+
+    <!-- INSTAGRAM AUTO-FETCH -->
+    <div class="stg-block">
+      <div class="stg-title">Instagram Auto-Fetch</div>
+      <div class="stg-hint" style="margin-bottom:14px">Fetches follower counts from your Instagram Business/Creator accounts. Requires a Facebook Developer App. Your token lasts 60 days — you'll need to refresh it manually after that.</div>
+      <div class="setup-step"><div class="setup-num">1</div><div class="setup-txt">Go to <strong><a href="https://developers.facebook.com" target="_blank">developers.facebook.com</a></strong> → My Apps → Create App → choose <strong>Business</strong>.</div></div>
+      <div class="setup-step"><div class="setup-num">2</div><div class="setup-txt">Add the <strong>Instagram Graph API</strong> product to your app.</div></div>
+      <div class="setup-step"><div class="setup-num">3</div><div class="setup-txt">Go to <strong>Tools → Graph API Explorer</strong>. Select your app, then request these permissions: <code>instagram_basic</code>, <code>pages_read_engagement</code>. Generate a User Token.</div></div>
+      <div class="setup-step"><div class="setup-num">4</div><div class="setup-txt">Exchange for a long-lived token: call <code>GET /oauth/access_token?grant_type=fb_exchange_token&client_id={app_id}&client_secret={secret}&fb_exchange_token={short_token}</code>. Paste the result below.</div></div>
+      <div class="setup-step"><div class="setup-num">5</div><div class="setup-txt">Your Instagram User ID is the numeric ID returned when you call <code>GET /me?fields=id&access_token={token}</code>.</div></div>
+      <div class="stg-grid" style="margin-top:8px">
+        <div>
+          <div class="stg-lbl">@growwithraph — Access Token</div>
+          <input class="field" type="password" id="ig-token-raph" placeholder="EAAxxxxxxxx…" autocomplete="off">
+          <div class="stg-lbl" style="margin-top:8px">User ID</div>
+          <input class="field" id="ig-id-raph" placeholder="12345678901234">
+        </div>
+        <div>
+          <div class="stg-lbl">@reveredvirtues — Access Token</div>
+          <input class="field" type="password" id="ig-token-rv" placeholder="EAAxxxxxxxx…" autocomplete="off">
+          <div class="stg-lbl" style="margin-top:8px">User ID</div>
+          <input class="field" id="ig-id-rv" placeholder="12345678901234">
+        </div>
+      </div>
+      <div class="stg-row">
+        <button class="btn" id="save-ig-btn">Save Instagram Settings</button>
+      </div>
+      <div class="stg-ok" id="ig-ok">✓ Instagram settings saved.</div>
+    </div>
+
+    <!-- ANTHROPIC -->
+    <div class="stg-block">
+      <div class="stg-title">Anthropic API Key</div>
+      <div class="stg-lbl">API Key</div>
+      <input class="field" type="password" id="stg-key" placeholder="sk-ant-api03-…" autocomplete="off" spellcheck="false">
+      <div class="stg-hint">Stored only in your browser's local storage. Get yours at <strong>console.anthropic.com</strong>.</div>
+      <div class="stg-row">
+        <button class="btn" id="save-key-btn">Save Key</button>
+        <button class="btn red" id="del-key-btn">Remove</button>
+      </div>
+      <div class="stg-ok" id="key-ok">✓ API key saved.</div>
+    </div>
+
+    <!-- MODEL -->
+    <div class="stg-block">
+      <div class="stg-title">Model</div>
+      <div class="model-grid" id="model-grid"></div>
+    </div>
+
+    <!-- RESET -->
+    <div class="stg-block">
+      <div class="stg-title">Reset Data</div>
+      <div class="stg-lbl">Checklist</div>
+      <div class="stg-hint">Removes all steps and restores defaults.</div>
+      <div class="stg-row"><button class="btn red" id="reset-steps-btn">Reset Checklist</button></div>
+      <div class="stg-lbl" style="margin-top:16px">Chat History</div>
+      <div class="stg-hint">Clears all saved advisor messages.</div>
+      <div class="stg-row"><button class="btn red" id="clear-chat-data-btn">Clear Chat</button></div>
+    </div>
+
+  </section>
+
+</div><!-- .app -->
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" id="modal-close">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ════════════════════════════════════════════
+   CONSTANTS
+════════════════════════════════════════════ */
+const SYSTEM_PROMPT = `You are the dedicated business and brand advisor for Raphael Chahinian's mission-driven venture, Revered Virtues Corporation. You only discuss topics related to building Revered Virtues and @growwithraph as a brand and business. If asked about anything unrelated, redirect back to the mission.
+
+Raphael: 21, Sport Media at TMU, content creator @growwithraph (Catholic/Biblical), founding Revered Virtues Corporation to help young men find purpose through Christ. ~9,500 followers from a 365-day Bible in a Year series. Strong on TikTok.
+
+Strategy: @growwithraph is top of funnel. Revered Virtues is where serious men go deeper — Pillar 4 content only. Free = invitation. Paid = transformation.
+
+Roadmap:
+1. Plant the Flag — separate RV accounts, Pillar 4 content
+2. Build the Pipeline — @growwithraph as feeder, collaborations
+3. Free Brotherhood Community — Discord, let community reveal what to build
+4. First Paid Offering — brotherhood membership or 30-day formation programme
+
+Philosophy: Monetisation and mission are not opposites. Be direct, honest, specific. Never vague.`;
+
+const ROADMAP_DATA = [
+  { num:'I',   label:'Stage 1 — Now',         title:'Plant the Flag',
+    desc:'Establish Revered Virtues as its own presence. Separate Instagram and TikTok accounts. Pillar 4 content exclusively — brotherhood, mission, identity, resisting secular culture.',
+    pills:['Create @reveredvirtues accounts','Post 3×/week Pillar 4 content','Define the mission statement publicly'] },
+  { num:'II',  label:'Stage 2 — 1–3 Months',  title:'Build the Pipeline',
+    desc:'Use @growwithraph as the feeder. Every Pillar 4 video references Revered Virtues naturally. Find other young Catholic male creators and collaborate.',
+    pills:['Reference RV in every Pillar 4 caption','Identify 3–5 collaboration partners','Launch RV YouTube channel'] },
+  { num:'III', label:'Stage 3 — 3–6 Months',  title:'Free Brotherhood Community',
+    desc:'Open a free Discord or community platform. Invite your most engaged followers personally. Let it breathe before introducing anything paid.',
+    pills:['Launch free Discord server','Weekly virtue theme or challenge','Monthly live session with Raphael'] },
+  { num:'IV',  label:'Stage 4 — 6–12 Months', title:'First Paid Offering',
+    desc:'Once the community has momentum, introduce the first paid tier. Brotherhood membership, 30-day formation programme, or annual retreat.',
+    pills:['Brotherhood membership programme','30-day virtue formation curriculum','Annual retreat in Toronto'] },
+];
+
+const DEFAULT_STEPS = [
+  { id:1, text:'Create @reveredvirtues Instagram account', done:false, tag:'Stage I' },
+  { id:2, text:'Post first Pillar 4 video referencing Revered Virtues', done:false, tag:'Stage I' },
+  { id:3, text:'Write the Revered Virtues mission statement', done:false, tag:'Stage I' },
+  { id:4, text:'Identify 3 Catholic male creators to reach out to', done:false, tag:'Stage II' },
+  { id:5, text:'Research Discord setup for brotherhood community', done:false, tag:'Stage III' },
+];
+
+const MODELS = [
+  { id:'claude-opus-4-6',           name:'Opus 4.6',   desc:'Most capable' },
+  { id:'claude-sonnet-4-6',         name:'Sonnet 4.6', desc:'Recommended' },
+  { id:'claude-haiku-4-5-20251001', name:'Haiku 4.5',  desc:'Fastest' },
+];
+
+const ACCOUNTS  = ['@growwithraph','@reveredvirtues'];
+const PLATS     = ['Instagram','TikTok','YouTube'];
+const DAYS      = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const PLAT_S    = { Instagram:'IG', TikTok:'TT', YouTube:'YT' };
+const CAT_COLS  = { request:'blu', question:'wht', 'pain-point':'red', praise:'grn' };
+const STA_MAP   = { 'to-contact':'To Contact','reached-out':'Reached Out','replied':'Replied','collaborating':'Collaborating' };
+const STA_CYC   = ['to-contact','reached-out','replied','collaborating'];
+const STA_BDG   = { 'to-contact':'gray','reached-out':'blu','replied':'wht','collaborating':'grn' };
+const CH_COLORS = ['#ffffff','#888888','#cccccc','#555555','#aaaaaa','#444444'];
+
+/* ════════════════════════════════════════════
+   STORAGE
+════════════════════════════════════════════ */
+const Store = {
+  get(k,fb=null){ try{ const r=localStorage.getItem('rv:'+k); return r!==null?JSON.parse(r):fb; }catch{ return fb; } },
+  set(k,v)      { try{ localStorage.setItem('rv:'+k,JSON.stringify(v)); }catch{} },
+  del(k)        { try{ localStorage.removeItem('rv:'+k); }catch{} },
+};
+
+function migrateEntries(arr){
+  return (arr||[]).map(e=>({ ...e, metric:e.metric||'followers', value:e.value!==undefined?e.value:(e.followers||0) }));
+}
+
+/* ════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════ */
+const S = {
+  tab:         'dashboard',
+  stageStatus: Store.get('stageStatus',{0:'inactive',1:'inactive',2:'inactive',3:'inactive'}),
+  steps:       Store.get('steps',clone(DEFAULT_STEPS)),
+  stepFilter:  'All',
+  posts:       Store.get('posts',[]),
+  calOffset:   0,
+  entries:     migrateEntries(Store.get('metrics',[])),
+  crm:         Store.get('crm',[]),
+  pulse:       Store.get('pulse',[]),
+  messages:    Store.get('chat',[]),
+  apiKey:      Store.get('apiKey',''),
+  model:       Store.get('model','claude-sonnet-4-6'),
+  // auto-fetch config
+  ytApiKey:    Store.get('ytApiKey',''),
+  ytChRaph:    Store.get('ytChRaph',''),
+  ytChRV:      Store.get('ytChRV',''),
+  igTokenRaph: Store.get('igTokenRaph',''),
+  igIdRaph:    Store.get('igIdRaph',''),
+  igTokenRV:   Store.get('igTokenRV',''),
+  igIdRV:      Store.get('igIdRV',''),
+  loading:     false,
+  chatReady:   false,
+  fetching:    false,
+};
+
+/* ════════════════════════════════════════════
+   UTILS
+════════════════════════════════════════════ */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function $(id){ return document.getElementById(id); }
+function clone(x){ return JSON.parse(JSON.stringify(x)); }
+function toISO(d){ const p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; }
+function fmtDate(iso){ const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; }
+function fmtNum(n){
+  if(n===null||n===undefined||isNaN(n)) return '–';
+  if(n>=1000000) return (n/1000000).toFixed(1).replace(/\.0$/,'')+'M';
+  if(n>=1000)    return (n/1000).toFixed(1).replace(/\.0$/,'')+'K';
+  return n.toLocaleString();
+}
+function mondayOf(off=0){
+  const d=new Date(); const day=d.getDay()||7;
+  d.setHours(0,0,0,0); d.setDate(d.getDate()-day+1+off*7); return d;
+}
+
+/* ════════════════════════════════════════════
+   AUTO-FETCH SERVICE
+════════════════════════════════════════════ */
+const AutoFetch = {
+  // Returns { followers, views } or throws
+  async youtube(channelId, apiKey) {
+    const url = `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${encodeURIComponent(channelId)}&key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data.error) throw new Error(`YouTube: ${data.error.message}`);
+    const stats = data.items?.[0]?.statistics;
+    if (!stats) throw new Error('YouTube: channel not found — check your Channel ID.');
+    return {
+      followers: parseInt(stats.subscriberCount, 10) || 0,
+      views:     parseInt(stats.viewCount, 10) || 0,
+    };
+  },
+
+  // Returns { followers } or throws
+  async instagram(userId, accessToken) {
+    const url = `https://graph.instagram.com/${encodeURIComponent(userId)}?fields=followers_count&access_token=${encodeURIComponent(accessToken)}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data.error) throw new Error(`Instagram: ${data.error.message}`);
+    return { followers: data.followers_count || 0 };
+  },
+
+  // Log a fetched value (upsert today's entry)
+  logEntry(account, platform, metric, value) {
+    const today = toISO(new Date());
+    const idx = S.entries.findIndex(e =>
+      e.account === account && e.platform === platform &&
+      e.metric === metric && e.date === today
+    );
+    if (idx >= 0) {
+      S.entries[idx].value = value;
+    } else {
+      S.entries.push({ id: Date.now() + Math.random(), date: today, account, platform, metric, value });
+    }
+    S.entries.sort((a,b) => b.date.localeCompare(a.date));
+    Store.set('metrics', S.entries);
+  },
+
+  async fetchAll() {
+    const errors = [];
+    const tasks = [];
+
+    // YouTube — @growwithraph
+    if (S.ytApiKey && S.ytChRaph) {
+      tasks.push(
+        this.youtube(S.ytChRaph, S.ytApiKey)
+          .then(r => { this.logEntry('@growwithraph','YouTube','followers',r.followers); this.logEntry('@growwithraph','YouTube','views',r.views); })
+          .catch(e => errors.push(e.message))
+      );
+    }
+    // YouTube — @reveredvirtues
+    if (S.ytApiKey && S.ytChRV) {
+      tasks.push(
+        this.youtube(S.ytChRV, S.ytApiKey)
+          .then(r => { this.logEntry('@reveredvirtues','YouTube','followers',r.followers); this.logEntry('@reveredvirtues','YouTube','views',r.views); })
+          .catch(e => errors.push(e.message))
+      );
+    }
+    // Instagram — @growwithraph
+    if (S.igTokenRaph && S.igIdRaph) {
+      tasks.push(
+        this.instagram(S.igIdRaph, S.igTokenRaph)
+          .then(r => { this.logEntry('@growwithraph','Instagram','followers',r.followers); })
+          .catch(e => errors.push(e.message))
+      );
+    }
+    // Instagram — @reveredvirtues
+    if (S.igTokenRV && S.igIdRV) {
+      tasks.push(
+        this.instagram(S.igIdRV, S.igTokenRV)
+          .then(r => { this.logEntry('@reveredvirtues','Instagram','followers',r.followers); })
+          .catch(e => errors.push(e.message))
+      );
+    }
+
+    if (tasks.length === 0) {
+      errors.push('No platforms configured. Add your YouTube or Instagram credentials in Settings.');
+    }
+
+    await Promise.all(tasks);
+    return errors;
+  },
+};
+
+/* ════════════════════════════════════════════
+   CHAT API
+════════════════════════════════════════════ */
+const API = {
+  async send(msgs){
+    if(!S.apiKey) throw Object.assign(new Error('NO_KEY'),{code:'NO_KEY'});
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{ 'Content-Type':'application/json','x-api-key':S.apiKey,
+                'anthropic-version':'2023-06-01',
+                'anthropic-dangerous-direct-browser-access':'true' },
+      body:JSON.stringify({ model:S.model,max_tokens:1024,system:SYSTEM_PROMPT,
+        messages:msgs.map(m=>({role:m.role,content:m.content})) }),
+    });
+    if(!res.ok){ const b=await res.json().catch(()=>({})); throw new Error(b.error?.message||`HTTP ${res.status}`); }
+    const data=await res.json(); return data.content?.[0]?.text??'';
+  },
+};
+
+/* ════════════════════════════════════════════
+   MODAL
+════════════════════════════════════════════ */
+const Modal = {
+  open(title,html,onSave){
+    $('modal-title').textContent=title;
+    $('modal-body').innerHTML=html;
+    $('modal-bg').classList.add('open');
+    const s=$('modal-save');
+    if(s) s.addEventListener('click',()=>{ if(onSave()) this.close(); });
+    $('modal-bg').addEventListener('click',e=>{ if(e.target===$('modal-bg')) this.close(); },{once:true});
+  },
+  close(){ $('modal-bg').classList.remove('open'); },
+};
+$('modal-close').addEventListener('click',()=>Modal.close());
+
+/* ════════════════════════════════════════════
+   DASHBOARD
+════════════════════════════════════════════ */
+const Dashboard = {
+  getLatest(acc,plat,metric,n=0){
+    return [...S.entries]
+      .filter(e=>e.account===acc&&e.platform===plat&&e.metric===metric)
+      .sort((a,b)=>b.date.localeCompare(a.date))[n]||null;
+  },
+  connStatus(){
+    const parts=[];
+    if(S.ytApiKey&&(S.ytChRaph||S.ytChRV)) parts.push('YT');
+    if((S.igTokenRaph&&S.igIdRaph)||(S.igTokenRV&&S.igIdRV)) parts.push('IG');
+    return parts.length ? `Auto-fetch: ${parts.join(' · ')} connected` : 'No auto-fetch configured — see Settings';
+  },
+  render(){
+    $('dash-conn-status').textContent=this.connStatus();
+
+    let totalF=0,prevF=0,hasF=false;
+    let totalV=0,prevV=0,hasV=false;
+    ACCOUNTS.forEach(acc=>{
+      PLATS.forEach(plat=>{
+        const fn=this.getLatest(acc,plat,'followers',0);
+        const fp=this.getLatest(acc,plat,'followers',1);
+        if(fn){totalF+=fn.value;hasF=true;}
+        if(fp) prevF+=fp.value;
+        const vn=this.getLatest(acc,plat,'views',0);
+        const vp=this.getLatest(acc,plat,'views',1);
+        if(vn){totalV+=vn.value;hasV=true;}
+        if(vp) prevV+=vp.value;
+      });
+    });
+
+    $('dash-total-f').textContent=hasF?fmtNum(totalF):'–';
+    $('dash-total-v').textContent=hasV?fmtNum(totalV):'–';
+    if(hasF&&prevF){ const d=totalF-prevF; const el=$('dash-total-f-sub'); el.textContent=`${d>=0?'+':''}${fmtNum(d)} since last log`; el.style.color=d>=0?'var(--grn)':'var(--red)'; }
+    else $('dash-total-f-sub').textContent='';
+    if(hasV&&prevV){ const d=totalV-prevV; const el=$('dash-total-v-sub'); el.textContent=`${d>=0?'+':''}${fmtNum(d)} since last log`; el.style.color=d>=0?'var(--grn)':'var(--red)'; }
+    else $('dash-total-v-sub').textContent='';
+
+    if(!S.entries.length){
+      $('dash-accounts').innerHTML=`<div class="dash-onboard">
+        <p>No data yet. <strong>Hit Refresh</strong> if you've configured YouTube or Instagram in Settings, or head to the <strong>Metrics</strong> tab to log your first snapshot manually.</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn" onclick="App.switchTab('settings')">Settings →</button>
+          <button class="btn" onclick="App.switchTab('metrics')">Metrics →</button>
+        </div>
+      </div>`;
+      $('dash-updated').textContent='';
+      return;
+    }
+
+    $('dash-accounts').innerHTML=ACCOUNTS.map(acc=>`
+      <div class="dash-section">
+        <div class="dash-acc-lbl">${esc(acc)}</div>
+        <div class="dash-plat-grid">
+          ${PLATS.map(plat=>{
+            const fn=this.getLatest(acc,plat,'followers',0);
+            const fp=this.getLatest(acc,plat,'followers',1);
+            const vn=this.getLatest(acc,plat,'views',0);
+            const vp=this.getLatest(acc,plat,'views',1);
+            return `<div class="dash-card ${(fn||vn)?'has-data':''}">
+              <div class="dash-card-plat">${plat}</div>
+              ${this.metricBlock('Followers',fn,fp)}
+              ${this.metricBlock('Views',vn,vp)}
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`).join('');
+
+    const latest=S.entries.reduce((a,b)=>a.date>b.date?a:b,S.entries[0]);
+    $('dash-updated').textContent=`Last data: ${fmtDate(latest.date)}`;
+  },
+  metricBlock(label,now,prev){
+    if(!now) return `<div class="dash-metric"><div class="dash-metric-lbl">${label}</div><div class="dash-metric-val dim">–</div></div>`;
+    const delta=prev!=null?now.value-prev.value:null;
+    let dHtml='';
+    if(delta!==null){ const cls=delta>0?'pos':delta<0?'neg':'flat'; dHtml=`<div class="dash-delta ${cls}">${delta>0?'+':''}${fmtNum(delta)}</div>`; }
+    return `<div class="dash-metric"><div class="dash-metric-lbl">${label}</div><div class="dash-metric-val">${fmtNum(now.value)}</div>${dHtml}</div>`;
+  },
+  async refresh(){
+    if(S.fetching) return;
+    S.fetching=true;
+    const btn=$('dash-refresh-btn');
+    btn.classList.add('spinning');
+    btn.disabled=true;
+    $('dash-fetch-status').textContent='Fetching…';
+    $('dash-fetch-error').textContent='';
+
+    const errors = await AutoFetch.fetchAll();
+
+    S.fetching=false;
+    btn.classList.remove('spinning');
+    btn.disabled=false;
+
+    if(errors.length){
+      $('dash-fetch-error').innerHTML=`<div class="dash-fetch-error">${errors.map(e=>esc(e)).join('<br>')}</div>`;
+      $('dash-fetch-status').textContent='';
+    } else {
+      $('dash-fetch-status').textContent='Updated just now';
+      setTimeout(()=>{ $('dash-fetch-status').textContent=''; }, 4000);
+    }
+
+    this.render();
+    if(S.tab==='metrics') Metrics.render();
+  },
+};
+
+/* ════════════════════════════════════════════
+   ROADMAP
+════════════════════════════════════════════ */
+const Roadmap = {
+  render(){
+    const c=$('roadmap-stages');
+    c.innerHTML=ROADMAP_DATA.map((s,i)=>{
+      const st=S.stageStatus[i]||'inactive';
+      const last=i===ROADMAP_DATA.length-1;
+      const hint=st==='active'?'● in progress':st==='complete'?'✓ complete':'';
+      const sc=st==='active'?'is-active-stage':st==='complete'?'is-complete-stage':'';
+      return `<div class="stage ${sc}">
+        <div class="stage-rail">
+          <div class="stage-orb ${st==='active'?'is-active':st==='complete'?'is-complete':''}" data-i="${i}">${st==='complete'?'✓':s.num}</div>
+          ${!last?`<div class="stage-conn ${st==='complete'?'done':''}"></div>`:''}
+        </div>
+        <div class="stage-body">
+          <div class="stage-lbl">${esc(s.label)}</div>
+          <div class="stage-title">${esc(s.title)}</div>
+          <div class="stage-desc">${esc(s.desc)}</div>
+          <div class="pills">${s.pills.map(p=>`<span class="pill">${esc(p)}</span>`).join('')}</div>
+          <div class="stage-hint">${hint}</div>
+        </div>
+      </div>`;
+    }).join('');
+    c.querySelectorAll('.stage-orb').forEach(el=>el.addEventListener('click',()=>this.cycle(+el.dataset.i)));
+    this.badge();
+  },
+  cycle(i){ const m={inactive:'active',active:'complete',complete:'inactive'};
+    S.stageStatus[i]=m[S.stageStatus[i]||'inactive']; Store.set('stageStatus',S.stageStatus); this.render(); },
+  badge(){
+    const b=$('stage-badge');
+    const ai=Object.keys(S.stageStatus).find(k=>S.stageStatus[k]==='active');
+    if(ai!==undefined){ b.textContent=`Stage ${ROADMAP_DATA[ai].num} · In Progress`; b.classList.add('on'); }
+    else{ const d=Object.values(S.stageStatus).filter(v=>v==='complete').length;
+          b.textContent=d?`${d}/4 done`:'No active stage'; b.classList.remove('on'); }
+  },
+};
+
+/* ════════════════════════════════════════════
+   STEPS
+════════════════════════════════════════════ */
+const Steps = {
+  init(){
+    $('add-step-btn').addEventListener('click',()=>this.add());
+    $('new-step').addEventListener('keydown',e=>{ if(e.key==='Enter') this.add(); });
+    this.renderFilters(); this.renderList();
+  },
+  save(){ Store.set('steps',S.steps); },
+  toggle(id){ S.steps=S.steps.map(s=>s.id===id?{...s,done:!s.done}:s); this.save(); this.renderList(); },
+  del(id,e){ e.stopPropagation(); S.steps=S.steps.filter(s=>s.id!==id); this.save(); this.renderFilters(); this.renderList(); },
+  add(){ const inp=$('new-step'); const text=inp.value.trim(); if(!text) return;
+    S.steps.push({id:Date.now(),text,done:false,tag:$('step-tag').value});
+    this.save(); this.renderFilters(); this.renderList(); inp.value=''; inp.focus(); },
+  setFilter(f){ S.stepFilter=f; this.renderFilters(); this.renderList(); },
+  renderFilters(){
+    const tags=['All',...new Set(S.steps.map(s=>s.tag))];
+    const c=$('step-filters');
+    c.innerHTML=tags.map(t=>`<button class="filter-btn ${S.stepFilter===t?'on':''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('');
+    c.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>this.setFilter(b.dataset.tag)));
+  },
+  renderList(){
+    const f=S.stepFilter==='All'?S.steps:S.steps.filter(s=>s.tag===S.stepFilter);
+    $('steps-count').textContent=f.length?`${f.filter(s=>s.done).length} / ${f.length} done`:'';
+    const list=$('steps-list');
+    if(!f.length){ list.innerHTML='<div class="empty-state">No steps here yet.</div>'; return; }
+    list.innerHTML=f.map(s=>`<div class="step-item" data-id="${s.id}">
+      <div class="step-chk ${s.done?'done':''}"></div>
+      <div class="step-txt ${s.done?'done':''}">${esc(s.text)}</div>
+      <div class="step-tag">${esc(s.tag)}</div>
+      <button class="step-del" data-id="${s.id}">×</button>
+    </div>`).join('');
+    list.querySelectorAll('.step-item').forEach(el=>el.addEventListener('click',()=>Steps.toggle(+el.dataset.id)));
+    list.querySelectorAll('.step-del').forEach(b=>b.addEventListener('click',e=>Steps.del(+b.dataset.id,e)));
+  },
+  reset(){ S.steps=clone(DEFAULT_STEPS); S.stepFilter='All'; this.save(); this.renderFilters(); this.renderList(); },
+};
+
+/* ════════════════════════════════════════════
+   CALENDAR
+════════════════════════════════════════════ */
+const Cal = {
+  init(){
+    $('cal-prev').addEventListener('click',()=>{ S.calOffset--; this.render(); });
+    $('cal-next').addEventListener('click',()=>{ S.calOffset++; this.render(); });
+    $('cal-today').addEventListener('click',()=>{ S.calOffset=0; this.render(); });
+    this.render();
+  },
+  save(){ Store.set('posts',S.posts); },
+  render(){
+    const mon=mondayOf(S.calOffset);
+    const dates=Array.from({length:7},(_,i)=>{ const d=new Date(mon); d.setDate(d.getDate()+i); return d; });
+    const today=toISO(new Date());
+    const fmt=d=>`${d.getDate()} ${d.toLocaleString('default',{month:'short'})}`;
+    $('cal-week-lbl').textContent=`${fmt(dates[0])} – ${fmt(dates[6])} ${dates[0].getFullYear()}`;
+    $('cal-grid').innerHTML=dates.map(d=>{
+      const iso=toISO(d); const isToday=iso===today;
+      const posts=S.posts.filter(p=>p.date===iso);
+      return `<div class="cal-day ${isToday?'today':''}">
+        <div class="cal-day-hdr">
+          <div><div class="cal-dow">${DAYS[d.getDay()===0?6:d.getDay()-1]}</div><div class="cal-date">${d.getDate()}</div></div>
+          <button class="cal-add" data-date="${iso}">+</button>
+        </div>
+        <div class="cal-posts">${posts.map(p=>`<div class="cal-post ${p.status}" data-id="${p.id}">
+          <div class="cal-post-plat">${PLAT_S[p.platform]||p.platform} · P${p.pillar}</div>
+          <div>${esc(p.title)}</div>
+          <span class="cal-post-del" data-id="${p.id}">×</span>
+        </div>`).join('')}</div>
+      </div>`;
+    }).join('');
+    $('cal-grid').querySelectorAll('.cal-add').forEach(b=>b.addEventListener('click',()=>Cal.openAdd(b.dataset.date)));
+    $('cal-grid').querySelectorAll('.cal-post').forEach(el=>el.addEventListener('click',()=>Cal.cycleStatus(+el.dataset.id)));
+    $('cal-grid').querySelectorAll('.cal-post-del').forEach(s=>s.addEventListener('click',e=>{ e.stopPropagation(); Cal.delPost(+s.dataset.id); }));
+  },
+  openAdd(date){
+    Modal.open('Add Post',`
+      <div><div class="fld-lbl">Date</div><input class="field" id="m-date" type="date" value="${date}"></div>
+      <div class="modal-row">
+        <div><div class="fld-lbl">Platform</div><select class="field" id="m-plat">${PLATS.map(p=>`<option>${p}</option>`).join('')}</select></div>
+        <div><div class="fld-lbl">Pillar</div><select class="field" id="m-pillar">
+          <option value="1">1 — Faith</option><option value="2">2 — Scripture</option>
+          <option value="3">3 — Community</option><option value="4" selected>4 — Brotherhood</option>
+        </select></div>
+      </div>
+      <div><div class="fld-lbl">Title / Topic</div><input class="field" id="m-title" placeholder="e.g. Why modern men are spiritually lost"></div>
+      <div><div class="fld-lbl">Status</div><select class="field" id="m-status">
+        <option value="planned">Planned</option><option value="drafted">Drafted</option><option value="posted">Posted</option>
+      </select></div>
+      <div class="modal-btns">
+        <button class="btn red" onclick="Modal.close()">Cancel</button>
+        <button class="btn" id="modal-save">Add Post</button>
+      </div>`,
+    ()=>{
+      const title=$('m-title').value.trim(); if(!title) return false;
+      S.posts.push({id:Date.now(),date:$('m-date').value,platform:$('m-plat').value,
+        pillar:+$('m-pillar').value,title,status:$('m-status').value});
+      Cal.save(); Cal.render(); return true;
+    });
+  },
+  cycleStatus(id){
+    const c=['planned','drafted','posted'];
+    S.posts=S.posts.map(p=>{ if(p.id!==id) return p; const i=c.indexOf(p.status); return {...p,status:c[(i+1)%c.length]}; });
+    this.save(); this.render();
+  },
+  delPost(id){ S.posts=S.posts.filter(p=>p.id!==id); this.save(); this.render(); },
+};
+
+/* ════════════════════════════════════════════
+   METRICS
+════════════════════════════════════════════ */
+const Metrics = {
+  init(){ $('met-date').value=toISO(new Date()); $('met-add-btn').addEventListener('click',()=>this.add()); this.render(); },
+  save(){ Store.set('metrics',S.entries); },
+  add(){
+    const v=+$('met-value').value; if(!v||v<0) return;
+    S.entries.push({id:Date.now(),date:$('met-date').value,account:$('met-account').value,
+      platform:$('met-plat').value,metric:$('met-metric').value,value:v});
+    S.entries.sort((a,b)=>b.date.localeCompare(a.date));
+    $('met-value').value=''; this.save(); this.render();
+    if(S.tab==='dashboard') Dashboard.render();
+  },
+  del(id){ S.entries=S.entries.filter(e=>e.id!==id); this.save(); this.render(); if(S.tab==='dashboard') Dashboard.render(); },
+  render(){ this.drawChart(); this.drawTable(); },
+  drawChart(){
+    const c=$('metrics-chart'), leg=$('chart-legend');
+    if(S.entries.length<2){ c.innerHTML='<div class="chart-empty">Log at least 2 snapshots to see the chart.</div>'; leg.innerHTML=''; return; }
+    const W=600,H=170,PL=58,PR=16,PT=10,PB=36;
+    const iW=W-PL-PR, iH=H-PT-PB;
+    const groups={};
+    S.entries.forEach(e=>{ const k=`${e.account} ${e.platform} ${e.metric}`; if(!groups[k])groups[k]=[]; groups[k].push(e); });
+    const allT=S.entries.map(e=>new Date(e.date).getTime());
+    const minD=Math.min(...allT), maxD=Math.max(...allT)||minD+1;
+    const allV=S.entries.map(e=>e.value);
+    const minV=Math.min(...allV), maxV=Math.max(...allV)||minV+1;
+    const pad=Math.max((maxV-minV)*.1,100);
+    const lo=Math.max(0,minV-pad), hi=maxV+pad;
+    const toX=t=>PL+((t-minD)/(maxD-minD||1))*iW;
+    const toY=f=>PT+iH-((f-lo)/(hi-lo))*iH;
+    let grid='',yL='',xL='',paths='',dots='';
+    const legH=[];
+    [0,.25,.5,.75,1].forEach(r=>{
+      const f=lo+(hi-lo)*r; const y=toY(f);
+      grid+=`<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W-PR}" y2="${y.toFixed(1)}" stroke="#1c1c1c" stroke-width="1"/>`;
+      yL+=`<text x="${PL-5}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="9" fill="#555555" font-family="DM Sans,sans-serif">${fmtNum(Math.round(f))}</text>`;
+    });
+    const allSorted=[...S.entries].sort((a,b)=>a.date.localeCompare(b.date));
+    const step=Math.max(1,Math.floor(allSorted.length/4));
+    allSorted.filter((_,i)=>i%step===0).forEach(e=>{
+      const x=toX(new Date(e.date).getTime());
+      xL+=`<text x="${x.toFixed(1)}" y="${H-PB+12}" text-anchor="middle" font-size="9" fill="#555555" font-family="DM Sans,sans-serif">${e.date.slice(5)}</text>`;
+    });
+    Object.entries(groups).forEach(([key,pts],i)=>{
+      const color=CH_COLORS[i%CH_COLORS.length];
+      const sorted=[...pts].sort((a,b)=>a.date.localeCompare(b.date));
+      const d=sorted.map((p,j)=>`${j?'L':'M'}${toX(new Date(p.date).getTime()).toFixed(1)},${toY(p.value).toFixed(1)}`).join('');
+      paths+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`;
+      dots+=sorted.map(p=>`<circle cx="${toX(new Date(p.date).getTime()).toFixed(1)}" cy="${toY(p.value).toFixed(1)}" r="3" fill="${color}"><title>${key}: ${p.value.toLocaleString()} on ${p.date}</title></circle>`).join('');
+      legH.push(`<div class="chart-leg-item"><div class="chart-leg-line" style="background:${color}"></div>${esc(key)}</div>`);
+    });
+    c.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">${grid}${yL}${xL}${paths}${dots}</svg>`;
+    leg.innerHTML=legH.join('');
+  },
+  drawTable(){
+    const tb=$('metrics-tbody');
+    if(!S.entries.length){ tb.innerHTML=`<tr><td colspan="6" style="text-align:center;color:var(--t5);padding:20px;font-style:italic">No data yet.</td></tr>`; return; }
+    tb.innerHTML=S.entries.slice(0,30).map(e=>`<tr>
+      <td>${esc(e.account)}</td>
+      <td><span class="plat-tag">${esc(e.platform)}</span></td>
+      <td><span class="badge ${e.metric==='views'?'blu':'gray'}">${e.metric}</span></td>
+      <td style="font-family:var(--serif);font-size:15px;color:var(--t1)">${e.value.toLocaleString()}</td>
+      <td>${fmtDate(e.date)}</td>
+      <td class="del-cell" onclick="Metrics.del(${e.id})">×</td>
+    </tr>`).join('');
+  },
+};
+
+/* ════════════════════════════════════════════
+   CRM
+════════════════════════════════════════════ */
+const CRM = {
+  init(){ $('crm-add-btn').addEventListener('click',()=>this.openAdd()); this.render(); },
+  save(){ Store.set('crm',S.crm); },
+  cycleStatus(id){
+    S.crm=S.crm.map(c=>{ if(c.id!==id) return c; const i=STA_CYC.indexOf(c.status); return {...c,status:STA_CYC[(i+1)%STA_CYC.length]}; });
+    this.save(); this.render();
+  },
+  del(id){ S.crm=S.crm.filter(c=>c.id!==id); this.save(); this.render(); },
+  openAdd(){
+    Modal.open('Add Collaborator',`
+      <div class="modal-row">
+        <div><div class="fld-lbl">Name</div><input class="field" id="crm-name" placeholder="Matt Fradd"></div>
+        <div><div class="fld-lbl">Handle</div><input class="field" id="crm-handle" placeholder="@mattfradd"></div>
+      </div>
+      <div class="modal-row">
+        <div><div class="fld-lbl">Platform</div><select class="field" id="crm-plat">${PLATS.map(p=>`<option>${p}</option>`).join('')}</select></div>
+        <div><div class="fld-lbl">Status</div><select class="field" id="crm-status">${STA_CYC.map(s=>`<option value="${s}">${STA_MAP[s]}</option>`).join('')}</select></div>
+      </div>
+      <div><div class="fld-lbl">Notes</div><input class="field" id="crm-notes" placeholder="How you found them, collab ideas…"></div>
+      <div class="modal-btns">
+        <button class="btn red" onclick="Modal.close()">Cancel</button>
+        <button class="btn" id="modal-save">Add</button>
+      </div>`,
+    ()=>{
+      const name=$('crm-name').value.trim(); if(!name) return false;
+      S.crm.push({id:Date.now(),name,handle:$('crm-handle').value.trim(),
+        platform:$('crm-plat').value,status:$('crm-status').value,notes:$('crm-notes').value.trim()});
+      CRM.save(); CRM.render(); return true;
+    });
+  },
+  render(){
+    const g=$('crm-grid');
+    if(!S.crm.length){ g.innerHTML='<div class="empty-state">No collaborators tracked yet.<br>Add your first Catholic creator prospect.</div>'; return; }
+    g.innerHTML=S.crm.map(c=>`<div class="crm-card">
+      <div>
+        <div class="crm-name">${esc(c.name)}</div>
+        <div class="crm-handle">${esc(c.handle)}</div>
+        <div class="crm-meta"><span class="plat-tag">${esc(c.platform)}</span><span class="badge ${STA_BDG[c.status]||'gray'}">${STA_MAP[c.status]||c.status}</span></div>
+        ${c.notes?`<div class="crm-notes">${esc(c.notes)}</div>`:''}
+      </div>
+      <div class="crm-actions">
+        <button class="crm-btn" data-id="${c.id}">→ next</button>
+        <button class="crm-btn" data-id="${c.id}" data-del="1">delete</button>
+      </div>
+    </div>`).join('');
+    g.querySelectorAll('.crm-btn').forEach(b=>{
+      if(b.dataset.del) b.addEventListener('click',()=>CRM.del(+b.dataset.id));
+      else b.addEventListener('click',()=>CRM.cycleStatus(+b.dataset.id));
+    });
+  },
+};
+
+/* ════════════════════════════════════════════
+   PULSE
+════════════════════════════════════════════ */
+const Pulse = {
+  init(){
+    $('pulse-add-btn').addEventListener('click',()=>this.add());
+    $('pulse-theme').addEventListener('keydown',e=>{ if(e.key==='Enter') this.add(); });
+    this.render();
+  },
+  save(){ Store.set('pulse',S.pulse); },
+  add(){
+    const theme=$('pulse-theme').value.trim(); if(!theme) return;
+    S.pulse.push({id:Date.now(),theme,votes:1,category:$('pulse-cat').value,
+      notes:$('pulse-notes').value.trim(),date:toISO(new Date())});
+    S.pulse.sort((a,b)=>b.votes-a.votes);
+    $('pulse-theme').value=''; $('pulse-notes').value='';
+    this.save(); this.render();
+  },
+  upvote(id){ S.pulse=S.pulse.map(p=>p.id===id?{...p,votes:p.votes+1}:p); S.pulse.sort((a,b)=>b.votes-a.votes); this.save(); this.render(); },
+  del(id){ S.pulse=S.pulse.filter(p=>p.id!==id); this.save(); this.render(); },
+  render(){
+    const l=$('pulse-list');
+    if(!S.pulse.length){ l.innerHTML='<div class="empty-state">Nothing logged yet.<br>Start capturing what your community asks for.</div>'; return; }
+    l.innerHTML=S.pulse.map(p=>`<div class="pulse-item">
+      <div class="pulse-vote-col">
+        <div class="pulse-count">${p.votes}</div>
+        <button class="pulse-up" data-id="${p.id}">▲</button>
+      </div>
+      <div class="pulse-body">
+        <div class="pulse-theme">${esc(p.theme)}</div>
+        <div class="pulse-meta"><span class="badge ${CAT_COLS[p.category]||'gray'}">${esc(p.category)}</span><span style="font-size:10px;color:var(--t5)">${fmtDate(p.date)}</span></div>
+        ${p.notes?`<div class="pulse-notes">${esc(p.notes)}</div>`:''}
+      </div>
+      <button class="pulse-del" data-id="${p.id}">×</button>
+    </div>`).join('');
+    l.querySelectorAll('.pulse-up').forEach(b=>b.addEventListener('click',()=>Pulse.upvote(+b.dataset.id)));
+    l.querySelectorAll('.pulse-del').forEach(b=>b.addEventListener('click',()=>Pulse.del(+b.dataset.id)));
+  },
+};
+
+/* ════════════════════════════════════════════
+   CHAT
+════════════════════════════════════════════ */
+const Chat = {
+  init(){
+    if(S.chatReady) return; S.chatReady=true;
+    if(!S.messages.length) this.push('assistant',"I'm your Revered Virtues advisor. I'm here exclusively to help you build the brand and mission — strategy, content, community, monetisation. What do you want to work on?");
+    else this.render();
+    $('send-btn').addEventListener('click',()=>this.send());
+    $('chat-input').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();this.send();} });
+    $('clear-chat-btn').addEventListener('click',()=>this.clear());
+  },
+  push(role,content){ S.messages.push({role,content}); Store.set('chat',S.messages); this.render(); },
+  render(){
+    const c=$('chat-msgs');
+    c.innerHTML=S.messages.map(m=>`<div class="msg ${m.role}">
+      <div class="msg-av">${m.role==='assistant'?'RV':'R'}</div>
+      <div class="msg-bub">${esc(m.content).replace(/\n/g,'<br>')}</div>
+    </div>`).join('');
+    c.scrollTop=c.scrollHeight;
+  },
+  showTyping(){
+    const c=$('chat-msgs'); const d=document.createElement('div');
+    d.className='msg assistant'; d.id='typing';
+    d.innerHTML='<div class="msg-av">RV</div><div class="msg-bub"><div class="typing-dots"><span></span><span></span><span></span></div></div>';
+    c.appendChild(d); c.scrollTop=c.scrollHeight;
+  },
+  removeTyping(){ $('typing')?.remove(); },
+  async send(){
+    if(S.loading) return;
+    const inp=$('chat-input'); const text=inp.value.trim(); if(!text) return;
+    inp.value='';
+    if(!S.apiKey){ this.push('user',text); this.push('assistant','⚙️ No API key set. Open Settings and add your Anthropic API key.'); return; }
+    this.push('user',text); S.loading=true; $('send-btn').disabled=true; this.showTyping();
+    try{ const reply=await API.send(S.messages); this.removeTyping(); this.push('assistant',reply); }
+    catch(err){ this.removeTyping(); this.push('assistant',err.code==='NO_KEY'?'⚙️ No API key. Open Settings.': `⚠️ ${err.message}`); }
+    S.loading=false; $('send-btn').disabled=false; inp.focus();
+  },
+  clear(){ S.messages=[]; S.chatReady=false; Store.del('chat'); $('chat-msgs').innerHTML=''; this.init(); },
+};
+
+/* ════════════════════════════════════════════
+   SETTINGS
+════════════════════════════════════════════ */
+const Settings = {
+  maskField(el, realVal) {
+    if (realVal) el.value = '•'.repeat(20);
+    el.addEventListener('focus', () => { if (el.value.startsWith('•')) el.value = ''; });
+    el.addEventListener('blur',  () => { if (!el.value && realVal) el.value = '•'.repeat(20); });
+  },
+  flashOk(id) {
+    const el=$(id); el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),3000);
+  },
+  init(){
+    // YouTube
+    this.maskField($('yt-api-key'), S.ytApiKey);
+    $('yt-ch-raph').value = S.ytChRaph;
+    $('yt-ch-rv').value   = S.ytChRV;
+    $('save-yt-btn').addEventListener('click', () => {
+      const key=$('yt-api-key').value.trim();
+      if(key && !key.startsWith('•')){ S.ytApiKey=key; Store.set('ytApiKey',key); }
+      S.ytChRaph=$('yt-ch-raph').value.trim(); Store.set('ytChRaph',S.ytChRaph);
+      S.ytChRV  =$('yt-ch-rv').value.trim();   Store.set('ytChRV',S.ytChRV);
+      if(key && !key.startsWith('•')) $('yt-api-key').value='•'.repeat(20);
+      this.flashOk('yt-ok');
+      Dashboard.render();
+    });
+
+    // Instagram
+    this.maskField($('ig-token-raph'), S.igTokenRaph);
+    this.maskField($('ig-token-rv'),   S.igTokenRV);
+    $('ig-id-raph').value = S.igIdRaph;
+    $('ig-id-rv').value   = S.igIdRV;
+    $('save-ig-btn').addEventListener('click', () => {
+      const tR=$('ig-token-raph').value.trim(), tV=$('ig-token-rv').value.trim();
+      if(tR && !tR.startsWith('•')){ S.igTokenRaph=tR; Store.set('igTokenRaph',tR); }
+      if(tV && !tV.startsWith('•')){ S.igTokenRV  =tV; Store.set('igTokenRV',tV); }
+      S.igIdRaph=$('ig-id-raph').value.trim(); Store.set('igIdRaph',S.igIdRaph);
+      S.igIdRV  =$('ig-id-rv').value.trim();   Store.set('igIdRV',S.igIdRV);
+      if(tR && !tR.startsWith('•')) $('ig-token-raph').value='•'.repeat(20);
+      if(tV && !tV.startsWith('•')) $('ig-token-rv').value='•'.repeat(20);
+      this.flashOk('ig-ok');
+      Dashboard.render();
+    });
+
+    // Anthropic key
+    const ki=$('stg-key');
+    if(S.apiKey) ki.value='•'.repeat(20);
+    ki.addEventListener('focus',()=>{ if(ki.value.startsWith('•')) ki.value=''; });
+    ki.addEventListener('blur', ()=>{ if(!ki.value&&S.apiKey) ki.value='•'.repeat(20); });
+    $('save-key-btn').addEventListener('click',()=>{
+      const v=ki.value.trim(); if(!v||v.startsWith('•')) return;
+      S.apiKey=v; Store.set('apiKey',v); ki.value='•'.repeat(20); this.flashOk('key-ok');
+    });
+    $('del-key-btn').addEventListener('click',()=>{ S.apiKey=''; Store.del('apiKey'); ki.value=''; });
+
+    // Reset
+    $('reset-steps-btn').addEventListener('click',()=>{ if(confirm('Reset checklist to defaults?')){ Steps.reset(); App.switchTab('steps'); } });
+    $('clear-chat-data-btn').addEventListener('click',()=>{ if(confirm('Clear all chat history?')){ S.messages=[]; S.chatReady=false; Store.del('chat'); $('chat-msgs').innerHTML=''; } });
+
+    // Models
+    const g=$('model-grid');
+    g.innerHTML=MODELS.map(m=>`<div class="model-card ${S.model===m.id?'on':''}" data-m="${m.id}">
+      <div class="model-name">${esc(m.name)}</div><div class="model-desc">${esc(m.desc)}</div>
+    </div>`).join('');
+    g.querySelectorAll('.model-card').forEach(c=>c.addEventListener('click',()=>{
+      S.model=c.dataset.m; Store.set('model',S.model);
+      g.querySelectorAll('.model-card').forEach(x=>x.classList.toggle('on',x.dataset.m===S.model));
+    }));
+  },
+};
+
+/* ════════════════════════════════════════════
+   APP
+════════════════════════════════════════════ */
+const App = {
+  init(){
+    document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>this.switchTab(b.dataset.tab)));
+    $('dash-refresh-btn').addEventListener('click',()=>Dashboard.refresh());
+    Dashboard.render();
+    Roadmap.render();
+    Steps.init();
+    Cal.init();
+    Metrics.init();
+    CRM.init();
+    Pulse.init();
+    Settings.init();
+    this.genIcon();
+    if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+  },
+  switchTab(tab){
+    S.tab=tab;
+    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+    document.querySelectorAll('.panel').forEach(p=>{ p.classList.remove('on','flex'); p.style.display='none'; });
+    const p=$('panel-'+tab);
+    if(!p) return;
+    if(tab==='chat'){ p.classList.add('flex'); p.style.display='flex'; Chat.init(); }
+    else { p.classList.add('on'); p.style.display='block'; }
+    if(tab==='dashboard') Dashboard.render();
+    if(tab==='metrics')   Metrics.render();
+  },
+  genIcon(){
+    try{
+      const c=document.createElement('canvas'); c.width=192; c.height=192;
+      const ctx=c.getContext('2d');
+      ctx.fillStyle='#000000'; ctx.beginPath(); ctx.roundRect(0,0,192,192,32); ctx.fill();
+      ctx.fillStyle='#ffffff'; ctx.font='bold 72px Georgia,serif';
+      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('RV',96,100);
+      $('apple-touch-icon-link').href=c.toDataURL('image/png');
+    }catch(e){}
+  },
+};
+
+App.init();
+</script>
+</body>
+</html>
